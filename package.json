@@ -1,7 +1,7 @@
 {
   "name": "agy-github",
   "version": "0.1.0",
-  "description": "Zero-plaintext-token GitHub integration for Google Antigravity — official remote MCP bridge via gh CLI credentials, sandbox-safe REST/GraphQL client, and 4-tier PreToolUse safety guardrails.",
+  "description": "GitHub management plugin for Google Antigravity (IDE, Desktop 2.0, CLI) — manage repositories, PRs, Issues, Actions, and Releases via zero-plaintext gh OAuth, official GitHub remote MCP, sandbox-safe REST/GraphQL, and 4-tier Turbo safety guardrails.",
   "type": "module",
   "author": "Nodifferentiable",
   "homepage": "https://github.com/Nodifferentiable/agy-github#readme",
@@ -50,12 +50,22 @@
   },
   "keywords": [
     "antigravity",
+    "google-antigravity",
+    "antigravity-plugin",
     "agy",
     "github",
+    "github-management",
+    "github-mcp",
+    "github-mcp-server",
+    "github-cli",
     "gh-cli",
+    "github-api",
+    "github-actions",
     "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "oauth",
     "guardrails",
-    "security",
-    "plugin"
+    "security"
   ]
 }

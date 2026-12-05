@@ -8,7 +8,7 @@
 
 # agy-github
 
-**Zero-Plaintext GitHub Control & 4-Tier `PreToolUse` Guardrails for Google Antigravity**
+**Manage GitHub Safely Inside Google Antigravity — Zero-Plaintext OAuth, Official GitHub MCP (48+ Tools) & 4-Tier `Turbo` Guardrails**
 
 [![Version](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 
-English · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Architecture](#architecture--comparison) · [4-Tier Guardrails](#4-tier-pretooluse-safety-model) · [Tool Reference](#tool--capability-catalog) · [Policy & CLI](#policy--cli-reference) · [FAQ](#faq--troubleshooting)
+English · [简体中文](README.zh-CN.md) · [What You Can Manage](#what-you-can-manage-in-antigravity) · [Quick Start](#quick-start) · [Architecture](#architecture--comparison) · [4-Tier Guardrails](#4-tier-pretooluse-safety-model) · [Tool Reference](#tool--capability-catalog) · [Policy & CLI](#policy--cli-reference) · [FAQ](#faq--troubleshooting)
 
 </div>
 
@@ -29,6 +29,27 @@ English · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Ar
 | Plaintext Tokens on Disk | Windows Sandbox Proxy TLS | Official Remote MCP + REST/GraphQL | `Turbo` Mode Safety |
 | :---: | :---: | :---: | :---: |
 | **0**<br><sub>OAuth lives in OS Credential Manager / Keychain</sub> | **Node `fetch`**<br><sub>Natively trusts `NODE_EXTRA_CA_CERTS`</sub> | **46+ Official Tools + `github_api`**<br><sub>Hot-loads via `notifications/tools/list_changed`</sub> | **4-Tier `PreToolUse`**<br><sub>Forces `force_ask` on risky ops, `deny` on token leaks</sub> |
+
+---
+
+## What You Can Manage in Antigravity
+
+If you use **Google Antigravity** (Desktop 2.0, CLI `agy`, or IDE) as your daily AI coding agent, **`agy-github`** gives Antigravity full control over your GitHub workflow without sacrificing credential hygiene or safety:
+
+- **No plaintext PATs in `mcp_config.json`**: Avoids static tokens on disk and fixes `404` Dynamic Client Registration (DCR) failures against `https://api.githubcopilot.com/mcp/` by reusing your OS-keyring `gh` OAuth session and hot-loading 46+ official GitHub MCP tools.
+- **Works cleanly inside Windows sandbox proxies**: Fixes `gh.exe` `x509: certificate signed by unknown authority` errors in sandboxed terminals via **`github_api`**, powered by Node `fetch` that natively trusts `NODE_EXTRA_CA_CERTS`.
+- **Safe under `Turbo` auto-execution**: Deterministic 4-tier `PreToolUse` guardrails keep reads and feature-branch collaboration frictionless, enforce `force_ask` before irreversible actions, and hard-`deny` accidental token exfiltration.
+
+### Everyday GitHub Management Workflows
+
+| Workflow | What Antigravity Can Do for You |
+| :--- | :--- |
+| **Repositories & Account** | Audit public & private repos, inspect Stars/topics/API quotas, create repos, and manage visibility, archiving, or transfers (with `force_ask` confirmation) |
+| **Branches, Commits & PRs** | Create feature branches, commit/push changes cleanly, open & update Pull Requests, inspect diffs, reply to code reviews, and merge PRs safely |
+| **Issues & Code Search** | Search code, commits, and Issues across GitHub, triage Issues, add labels/comments, and organize sub-issues |
+| **GitHub Actions CI/CD** | Inspect workflow runs and job status, troubleshoot failing builds/tests, check workflow permissions, and trigger `workflow_dispatch` |
+| **Releases & Publishing** | Tag semver versions, draft bilingual changelogs, and publish official GitHub Releases with native `force_ask` sign-off |
+| **`Turbo` Guardrails & Secrets** | Zero popups for reads & `feat/*` branches; strict confirmation on `main`/Secrets/Keys/Webhooks/visibility; hard `deny` on printing tokens or reading `hosts.yml` |
 
 ---
 

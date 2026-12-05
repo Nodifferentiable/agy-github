@@ -8,7 +8,7 @@
 
 # agy-github
 
-**面向 Google Antigravity 的零明文 GitHub 全量接入与四级硬性护栏插件**
+**用 Google Antigravity 一站式安全管理 GitHub — 零明文 OAuth 登录、官方远程 MCP（48+ 工具）与四级 `Turbo` 硬护栏**
 
 [![版本](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
 [![MIT 协议](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 
-[English](README.md) · 简体中文 · [快速开始](#快速开始) · [架构对比](#架构原理与方案对比) · [四级护栏](#四级-pretooluse-安全护栏) · [工具手册](#工具与能力清单) · [策略与 CLI](#策略配置与-cli) · [常见问题](#常见问题排查)
+[English](README.md) · 简体中文 · [能帮你管理什么](#在-antigravity-中能帮你管理什么) · [快速开始](#快速开始) · [架构对比](#架构原理与方案对比) · [四级护栏](#四级-pretooluse-安全护栏) · [工具手册](#工具与能力清单) · [策略与 CLI](#策略配置与-cli) · [常见问题](#常见问题排查)
 
 </div>
 
@@ -29,6 +29,27 @@
 | 磁盘明文令牌 | Windows 沙盒代理证书 | 官方远程 MCP + REST/GraphQL | `Turbo` 模式风控 |
 | :---: | :---: | :---: | :---: |
 | **0**<br><sub>OAuth 仅存于系统凭据管理器 / Keychain</sub> | **Node `fetch`**<br><sub>原生信任 `NODE_EXTRA_CA_CERTS`</sub> | **46+ 官方工具 + `github_api`**<br><sub>登录后自动热加载，无需重启宿主</sub> | **4 级 `PreToolUse`**<br><sub>高危操作强制 `force_ask`，印 Token 直接 `deny`</sub> |
+
+---
+
+## 在 Antigravity 中能帮你管理什么
+
+如果你正在使用 **Google Antigravity**（Desktop 2.0、CLI `agy` 或 IDE）进行日常开发与仓库维护，**`agy-github`** 能让 Antigravity **安全、免明文、全功能地管理你的 GitHub**：
+
+- **告别配置文件里的明文 Token**：无需在 `mcp_config.json` 写死 PAT，同时解决直接配置官方远程 MCP（`https://api.githubcopilot.com/mcp/`）因缺乏 DCR 接口报 `404` 的问题——直接复用系统凭据库里的 `gh` OAuth 登录态并自动热加载 46+ 官方工具。
+- **彻底解决 Windows 沙盒代理报错**：内置沙盒证书兼容的 **`github_api`（Node `fetch`，原生信任 `NODE_EXTRA_CA_CERTS`）**，绕开 Go 版 `gh.exe` 在 Windows 代理沙盒内频繁触发的 `x509` 未知证书错误。
+- **`Turbo` 自动模式也能放心全权托管**：四级 `PreToolUse` 硬性护栏让日常只读与特性分支协作零弹窗直通，而删库、改公开/私有可见性、直推 `main`、合并 PR 与改 Secrets 等操作强制弹窗确认，印 Token 命令直接 `deny`。
+
+### 六大日常 GitHub 管理场景
+
+| 管理场景 | Antigravity 能为你自动化完成的事 |
+| :--- | :--- |
+| **全账号仓库盘点与设置** | 一键盘点公私有仓库、查看 Star / Topics / API 配额，新建仓库，或在确认后修改仓库简介、Topics、可见性与归档状态 |
+| **分支、提交与 PR 全流程** | 创建特性分支、纯净提交代码、推送分支、创建与更新 Pull Request、查看 Diff 与回复审查意见，在二次确认后安全合并 PR |
+| **Issue 检索与跨库搜代码** | 全网与多库快速搜索代码/提交记录，读取与整理 Issue、贴标签、写评论、拆分子任务（Sub-issues） |
+| **GitHub Actions CI/CD 排障** | 查询工作流与运行状态、定位构建/测试失败原因、检查仓库 Actions 权限，以及按需手动触发工作流 |
+| **版本 Tag 与开源 Release 发布** | 规范创建语义化版本 Tag、整理中英文发布说明并正式发布 GitHub Release（内置 `force_ask` 确认防线） |
+| **`Turbo` 模式防误操作与防泄密** | 只读查询与 `feat/*` 分支免打扰放行；高危写入与受保护分支强制拦截确认；任何暴露 Token 或 `hosts.yml` 的命令硬阻断 |
 
 ---
 

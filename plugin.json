@@ -21,11 +21,20 @@
   },
   "license": "MIT",
   "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "antigravity-plugin",
     "github",
-    "mcp",
+    "github-management",
+    "github-mcp",
+    "github-mcp-server",
     "gh-cli",
+    "github-api",
+    "github-actions",
+    "mcp",
+    "mcp-server",
+    "oauth",
     "guardrails",
-    "security",
-    "devops"
+    "security"
   ]
 }
