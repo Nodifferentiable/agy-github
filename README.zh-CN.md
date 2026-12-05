@@ -10,8 +10,9 @@
 
 **面向 Google Antigravity 的零明文 GitHub 全量接入与四级硬性护栏插件**
 
-[![版本](https://img.shields.io/badge/version-0.1.0-38BDF8?style=flat-square&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml/badge.svg)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
+[![版本](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#快速开始)
 [![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理与方案对比)
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
@@ -230,6 +231,12 @@ Antigravity Windows 沙盒会注入代理证书环境变量 `NODE_EXTRA_CA_CERTS
 </details>
 
 ---
+
+## 关联插件与 Star 支持
+
+- **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** — 面向 Google Antigravity 的「脚本优先、后台优先」桌面自动化插件，集成 `<150 ms` 零截图 COM 内省、精简两层 MCP 桥接与 `Turbo` 安全护栏。
+
+如果 `agy-github` 帮你省下了繁琐的令牌配置排查时间、守住了 `Turbo` 自动执行下的安全底线，欢迎在 [GitHub](https://github.com/Nodifferentiable/agy-github) 点一颗 ⭐ **Star** 支持一下，让更多 Antigravity 开发者看到它！
 
 ## 参与贡献、安全与许可证
 

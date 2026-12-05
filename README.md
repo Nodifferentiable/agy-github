@@ -10,8 +10,9 @@
 
 **Zero-Plaintext GitHub Control & 4-Tier `PreToolUse` Guardrails for Google Antigravity**
 
-[![Version](https://img.shields.io/badge/version-0.1.0-38BDF8?style=flat-square&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml/badge.svg)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture--comparison)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
@@ -235,7 +236,13 @@ See [rules/AGENTS.md](rules/AGENTS.md) for the always-on routing & hygiene rules
 
 ---
 
-## Contributing, Security & License
+## Related Antigravity Plugins
+
+- **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** — Script-first, background-first desktop GUI automation with `<150 ms` COM introspection, compact 2-tier MCP bridge, and `Turbo` guardrails.
+
+## Contributing, Security & Star Support
+
+If `agy-github` saves you from token headaches or risky `Turbo` mishaps, please consider giving the repo a ⭐ on [GitHub](https://github.com/Nodifferentiable/agy-github) — it helps more Antigravity developers discover it!
 
 - [Contributing Guide](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
