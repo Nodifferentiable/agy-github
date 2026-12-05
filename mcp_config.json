@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-server.mjs"
+      ],
+      "timeoutSeconds": 180,
+      "tools": {
+        "github_doctor": {
+          "eager": true
+        },
+        "github_api": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

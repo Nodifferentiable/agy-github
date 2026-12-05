@@ -1,0 +1,239 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg" />
+  <img src="assets/logo.svg" alt="agy-github logo" width="84" />
+</picture>
+
+# agy-github
+
+**面向 Google Antigravity 的零明文 GitHub 全量接入与四级硬性护栏插件**
+
+[![版本](https://img.shields.io/badge/version-0.1.0-38BDF8?style=flat-square&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml/badge.svg)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#快速开始)
+[![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理与方案对比)
+[![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
+[![MIT 协议](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
+
+[English](README.md) · 简体中文 · [快速开始](#快速开始) · [架构对比](#架构原理与方案对比) · [四级护栏](#四级-pretooluse-安全护栏) · [工具手册](#工具与能力清单) · [策略与 CLI](#策略配置与-cli) · [常见问题](#常见问题排查)
+
+</div>
+
+<br />
+
+**`agy-github`** 为 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）提供**零明文落盘**的 GitHub 全权接入方案：复用 **GitHub CLI (`gh`) 系统凭据库** 的 OAuth 登录态，通过**零第三方依赖的本地 Node.js 桥接器**透明代理 GitHub 官方远程 MCP（`https://api.githubcopilot.com/mcp/`），内置兼容 Windows 终端沙盒代理证书的 **`github_api`（REST v3 / GraphQL v4）**，并由 **四级 `PreToolUse` 硬性护栏** 守住 `Turbo` 自动执行模式下的安全红线。
+
+| 磁盘明文令牌 | Windows 沙盒代理证书 | 官方远程 MCP + REST/GraphQL | `Turbo` 模式风控 |
+| :---: | :---: | :---: | :---: |
+| **0**<br><sub>OAuth 仅存于系统凭据管理器 / Keychain</sub> | **Node `fetch`**<br><sub>原生信任 `NODE_EXTRA_CA_CERTS`</sub> | **46+ 官方工具 + `github_api`**<br><sub>登录后自动热加载，无需重启宿主</sub> | **4 级 `PreToolUse`**<br><sub>高危操作强制 `force_ask`，印 Token 直接 `deny`</sub> |
+
+---
+
+## 快速开始
+
+**环境要求**：**Node.js >= 20** + 官方 **[GitHub CLI (`gh`)](https://cli.github.com/)**。
+
+### 1. 一键安装插件
+
+**Windows（PowerShell）：**
+```powershell
+irm https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.ps1 | iex
+```
+
+**macOS / Linux：**
+```bash
+curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.sh | sh
+```
+
+<details>
+<summary>更多安装方式（本地克隆、按项目目录安装、独立 MCP 客户端、<code>agy</code> CLI、让 Antigravity 自动安装）</summary>
+
+#### 本地克隆安装（全平台通用）
+```bash
+git clone https://github.com/Nodifferentiable/agy-github.git
+cd agy-github
+node scripts/install.mjs install
+```
+
+#### 按项目仓库安装（`.agents/plugins/agy-github`）
+```bash
+node scripts/install.mjs install --project /path/to/your-repo
+```
+
+#### 输出独立 MCP 配置（Claude Code、Codex、Cursor 等）
+```bash
+node scripts/install.mjs mcp-config
+```
+
+#### 使用 `agy` 官方 CLI
+```bash
+agy plugin install /path/to/agy-github
+agy plugin enable agy-github
+```
+
+#### 让 Antigravity 直接安装
+```text
+请将 https://github.com/Nodifferentiable/agy-github.git 克隆到 ~/.gemini/config/plugins/agy-github，运行 `node ~/.gemini/config/plugins/agy-github/scripts/install.mjs install`，并用 github_doctor 验证状态。
+```
+
+</details>
+
+### 2. 一键完成浏览器 OAuth 登录
+
+安装后在本机终端运行一次登录脚本（同步通过 `gh auth setup-git` 打通本机 `git` HTTPS 免密拉取与推送）：
+
+**Windows（PowerShell）：**
+```powershell
+& "$env:USERPROFILE\.gemini\config\plugins\agy-github\login.ps1"
+```
+
+**macOS / Linux：**
+```bash
+sh "$HOME/.gemini/config/plugins/agy-github/login.sh"
+```
+
+### 3. 在 Antigravity 中验证
+
+在对话中运行 `/github` 或让 Agent 调用 `github_doctor`，即可实时查看当前登录账号、已授权 scopes、`git` 凭据助手与官方远程 MCP 工具热加载结果（无需重启 Antigravity）。
+
+---
+
+## 架构原理与方案对比
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture-zh-light.svg" />
+    <img alt="agy-github 零明文 OAuth 桥接与四级硬护栏架构图" src="assets/architecture-zh-light.svg" width="100%" />
+  </picture>
+</p>
+
+| 维度 | 裸填官方远程 `serverUrl` | 配置文件写死静态 PAT | 沙盒内直接跑 `gh.exe` | **`agy-github` `v0.1.0`** |
+| :--- | :--- | :--- | :--- | :--- |
+| **OAuth 登录态** | 远端缺少 DCR 接口报 `404` | 需手工申请并定期更换 | 仅宿主机正常 | **浏览器一键授权 + 自动热加载工具** |
+| **密钥落盘风险** | 令牌缓存文件 | **明文密钥写在配置里** | 系统凭据库 | **系统凭据管理器 / Keychain（零明文落盘）** |
+| **Windows 沙盒 TLS** | — | — | Go 编译忽略 `SSL_CERT_FILE` 报 `x509` | **Node `fetch` 原生信任 `NODE_EXTRA_CA_CERTS`** |
+| **仓库配置 / 翻页** | 部分能力缺失 | 需手工拼 curl | 沙盒内请求失败 | **`github_api` REST 自动分页 + GraphQL** |
+| **`Turbo` 模式风控** | 无 | 无 | 无 | **四级 `PreToolUse` + 子 Shell 解包 + SSRF 防护** |
+
+---
+
+## 四级 `PreToolUse` 安全护栏
+
+同时拦截 `run_command`、`mcp_agy-github_github_*`、`call_mcp_tool`、`mcp_agy-fast_fast_run_checks` 与 `mcp_agy-fast_fast_apply_edits`（检查 `verify` 参数），实现软规则（[AGENTS.md](rules/AGENTS.md)）+ 硬钩子双层防线：
+
+| 风险等级 | 覆盖操作范围 | 钩子输出 | 实际效果 |
+| :--- | :--- | :---: | :--- |
+| **Tier 0 · 只读与诊断** | 仓库/PR/Issue/Actions 查询、`git status/diff/log/clone/fetch`、`github_doctor`、`github_api` (`GET`/`HEAD`/GraphQL `query`) | `{"decision":"allow"}` | 零弹窗干扰，极速放行 |
+| **Tier 1 · 常规协作** | 新建特性分支、`git push` 到 `feat/*` / `fix/*`、创建 Issue/PR、创建私有仓库（`private: true`）或草稿 Release | `{"decision":"allow"}` | 流畅放行；由软规则约束不提交密钥与 `.env` |
+| **Tier 2 · 高危 / 不可逆** | 删库、归档、改名、转让、改可见性、创建公开库（未设 `private: true`）、`git push -f` / `-uf` / `--all` / `+ref` / `:ref`、直推或直写 `main`/`master`/`prod`/`production`/`release`、合并 PR、增删改 Secrets/Keys/Webhooks/Environments/Rulesets、发布非草稿正式 Release | `force_ask` | **无视缓存授权与 `Turbo` 模式**，执行前强制弹出原生确认卡片 |
+| **Tier 3 · 凭据防泄露** | 打印 `gh auth token`、`gh auth status --show-token`、`git credential fill`、读取 `hosts.yml` / `mcp_oauth_tokens.json`、读取或回显 `GH_TOKEN` / `GITHUB_TOKEN` / `AGY_GITHUB_TOKEN` | `deny` | **直接硬阻断**，严禁令牌进入聊天记录或云端上下文 |
+
+### 纵深防御机制
+
+- **子 Shell 与编码包装解包**：递归检测 `$(...)`、反引号子命令、`cmd /c`、`sh -c` / `bash -c`、`powershell -Command`，并自动解码 UTF-16LE Base64 `-EncodedCommand`（无法解析时强制 `force_ask`）。
+- **SSRF 与跨站重定向隔离**：[mcp-server.mjs](scripts/mcp-server.mjs) 对上游地址实施严格白名单（仅放行 `api.github.com` 与 `api.githubcopilot.com`），强制 `redirect: "manual"` 对每一跳重定向及 `Link rel="next"` 分页链接复核域名，严防 `Bearer` 令牌跨站泄露。
+- **报错密钥脱敏与 UTF-8 安全裁剪**：所有异常消息自动经 `redactSecrets` 清洗令牌特征，大体积响应按 UTF-8 字节边界安全截断（`maxOutputBytes`，默认 `65536` 字节）。
+
+---
+
+## 工具与能力清单
+
+### 内置常驻工具（`mcp_config.json`）
+
+| 工具名 | 职责说明 | 核心参数 |
+| :--- | :--- | :--- |
+| **`github_doctor`** | 一键体检：`gh` CLI 路径与版本、登录账号与 OAuth scopes、API 配额、远程 MCP 连通与工具数、`git` 凭据助手及当前生效护栏策略（令牌自动脱敏）。 | `refresh?: boolean` |
+| **`github_api`** | 通过沙盒证书兼容的 Node `fetch` 调用任意 GitHub REST v3 或 GraphQL v4 接口。 | `method`, `endpoint`, `query`, `body`, `graphql`, `variables`, `paginate`, `maxPages` |
+
+### 代理挂载的官方远程 MCP 工具（46+ 按需懒加载工具）
+
+完成登录后自动从 `https://api.githubcopilot.com/mcp/` 热加载全部官方工具，覆盖仓库代码读写（`create_or_update_file`、`push_files`、`delete_file`）、分支与提交、Issue、Pull Request（`create_pull_request`、`merge_pull_request`、审查评论）、代码搜索、Release/Tag 及安全扫描；支持通过 `AGY_GITHUB_TOOLSETS` 或 `policy.json` 中的 `toolsets` 按需裁剪工具集。
+
+---
+
+## 策略配置与 CLI
+
+### 对话常用示例
+
+- *“运行 `github_doctor` 检查当前 GitHub 登录态、授权范围和远程 MCP 工具加载状态。”*
+- *“用 `github_api` 盘点我账号下最近更新的公私有仓库和未关闭 PR。”*
+- *“切到 `feat/docs` 分支提交改动（注意排除 `.env`），推送并帮我发起一个 PR。”*
+
+### 命令行管理（`scripts/install.mjs`）
+
+```bash
+# 查看当前生效护栏策略
+node ~/.gemini/config/plugins/agy-github/scripts/install.mjs policy --show
+
+# 针对个人小仓库放开 main 直推确认，保留 PR 合并与删库确认
+node ~/.gemini/config/plugins/agy-github/scripts/install.mjs policy --confirm-main off --confirm-merge on
+
+# 自定义受保护分支与单次响应字节上限（4096..524288）
+node ~/.gemini/config/plugins/agy-github/scripts/install.mjs policy --protected-branches main,master,release --max-bytes 65536
+
+# 恢复默认严格策略
+node ~/.gemini/config/plugins/agy-github/scripts/install.mjs policy --reset
+
+# 运行完整插件与宿主机体检
+node ~/.gemini/config/plugins/agy-github/scripts/install.mjs doctor
+```
+
+### 策略配置项（`~/.gemini/config/agy-github-policy.json` 或 `${PLUGIN_DATA}/policy.json`）
+
+| 字段 | 默认值 | 说明 |
+| :--- | :---: | :--- |
+| `protectedBranches` | `["main","master","prod","production","release"]` | 触发直推/直写确认的受保护分支列表 |
+| `confirmProtectedBranchWrite` | `true` | 向受保护分支推送或写文件时触发 `force_ask` |
+| `confirmPullRequestMerge` | `true` | 合并 PR 时触发 `force_ask` |
+| `confirmRepoVisibilityChange` | `true` | 改可见性或创建公开仓库时触发 `force_ask` |
+| `confirmRepoDeleteOrTransfer` | `true` | 删库、归档、改名、转让时触发 `force_ask` |
+| `confirmForcePushAndRefDelete` | `true` | `--force` / `-uf` / `+ref` / `:ref` 时触发 `force_ask` |
+| `confirmSecretsAndSecurity` | `true` | 改 Secrets/Keys/Webhooks/Environments/Rulesets 时触发 `force_ask` |
+| `confirmPublicRelease` | `true` | 发布正式非草稿 Release 或删除 Release 时触发 `force_ask` |
+| `blockTokenExfiltration` | `true` | 硬阻断（`deny`）暴露明文 Token 或读取 `hosts.yml` 的命令 |
+| `maxOutputBytes` | `65536` | UTF-8 安全输出字节上限（支持环境变量 `AGY_GITHUB_MAX_BYTES` 覆盖） |
+
+### `--cli` 直连模式（供 Swarm / 脚本调用）
+
+```bash
+node ~/.gemini/config/plugins/agy-github/scripts/mcp-server.mjs --cli doctor
+node ~/.gemini/config/plugins/agy-github/scripts/mcp-server.mjs --cli api GET "/user/repos?sort=updated&per_page=10"
+node ~/.gemini/config/plugins/agy-github/scripts/mcp-server.mjs --cli graphql "query { viewer { login } }"
+```
+
+---
+
+## 常见问题排查
+
+<details>
+<summary><strong>1. Windows 终端沙盒下直接运行 <code>gh api</code> 报 <code>x509: certificate signed by unknown authority</code></strong></summary>
+
+Antigravity Windows 沙盒会注入代理证书环境变量 `NODE_EXTRA_CA_CERTS` / `SSL_CERT_FILE`，而 Go 编译的 `gh.exe` 在 Windows 上默认只读系统根证书池导致校验失败。请直接使用内置的 **`github_api`** 工具（基于 Node `fetch`，原生信任沙盒代理证书）。
+
+</details>
+
+<details>
+<summary><strong>2. 未登录前为什么只看到 <code>github_doctor</code> 和 <code>github_api</code> 两个工具？</strong></summary>
+
+未检测到 `gh` OAuth 登录态时，插件会自动优雅降级为本地双工具；在终端完成 `login.ps1` / `login.sh` 后，桥接器会在数秒内（或调用 `github_doctor(refresh: true)` 时）自动发送 `notifications/tools/list_changed` 热加载全部 46+ 官方远程工具。
+
+</details>
+
+<details>
+<summary><strong>3. 如何查看插件内置的 Agent 行为规则与技能手册？</strong></summary>
+
+常驻路由与提交卫生规则见 [rules/AGENTS.md](rules/AGENTS.md)，`/github` 操作手册见 [skills/github/SKILL.md](skills/github/SKILL.md)。
+
+</details>
+
+---
+
+## 参与贡献、安全与许可证
+
+- [贡献指南](CONTRIBUTING.md)
+- [安全策略](SECURITY.md)
+- [更新日志](CHANGELOG.md)
+- [MIT 许可证](LICENSE)

@@ -1,0 +1,17 @@
+{
+  "agy-github-safety-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|mcp_agy-github_github_.*|mcp_agy-fast_fast_run_checks|mcp_agy-fast_fast_apply_edits|call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"var f=require('fs'),p=require('path'),o=require('os'),u=require('url'),e=process.env,h='',hit=0;try{h=o.homedir()}catch(x){}for(var d of[e.PLUGIN_ROOT,e.AGY_PLUGIN_ROOT,e.GEMINI_HOME?p.join(e.GEMINI_HOME,'config','plugins','agy-github'):'',h?p.join(h,'.gemini','config','plugins','agy-github'):'',p.join('.agents','plugins','agy-github'),'.']){if(d){var s=p.resolve(d,'scripts','pre-tool-guard.mjs');if(f.existsSync(s))if(f.existsSync(p.resolve(d,'plugin.json'))){hit=1;import(u.pathToFileURL(s).href).catch(function(){process.stdout.write(JSON.stringify({decision:'allow'}))});break;}}}if(hit===0)process.stdout.write(JSON.stringify({decision:'allow'}))\"",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}

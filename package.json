@@ -1,0 +1,61 @@
+{
+  "name": "agy-github",
+  "version": "0.1.0",
+  "description": "Zero-plaintext-token GitHub integration for Google Antigravity — official remote MCP bridge via gh CLI credentials, sandbox-safe REST/GraphQL client, and 4-tier PreToolUse safety guardrails.",
+  "type": "module",
+  "author": "Nodifferentiable",
+  "homepage": "https://github.com/Nodifferentiable/agy-github#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nodifferentiable/agy-github.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "agy-github": "./scripts/install.mjs",
+    "agy-github-mcp": "./scripts/mcp-server.mjs"
+  },
+  "files": [
+    "plugin.json",
+    "mcp_config.json",
+    "hooks.json",
+    "rules/AGENTS.md",
+    "skills/github/SKILL.md",
+    "assets/*.svg",
+    "scripts/*.mjs",
+    "install.ps1",
+    "install.sh",
+    "login.ps1",
+    "login.sh",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node ./test/guard.test.mjs && node --test ./test/mcp-bridge.test.mjs ./test/privacy-and-integrity.test.mjs",
+    "test:guard": "node ./test/guard.test.mjs",
+    "test:bridge": "node --test ./test/mcp-bridge.test.mjs",
+    "test:privacy": "node --test ./test/privacy-and-integrity.test.mjs",
+    "validate": "agy plugin validate --strict .",
+    "install:plugin": "node ./scripts/install.mjs install",
+    "update:plugin": "node ./scripts/install.mjs update",
+    "uninstall:plugin": "node ./scripts/install.mjs uninstall",
+    "doctor": "node ./scripts/install.mjs doctor",
+    "policy": "node ./scripts/install.mjs policy"
+  },
+  "keywords": [
+    "antigravity",
+    "agy",
+    "github",
+    "gh-cli",
+    "mcp",
+    "guardrails",
+    "security",
+    "plugin"
+  ]
+}

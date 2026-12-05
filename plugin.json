@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-github",
+  "displayName": "GitHub Control & Guard",
+  "version": "0.1.0",
+  "description": "Unified GitHub integration for Antigravity — zero-plaintext-token bridge to GitHub's official remote MCP server via gh CLI credentials, sandbox-safe REST/GraphQL client, and deterministic PreToolUse safety guardrails.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "运行 github_doctor 检查 GitHub 登录状态、授权范围与安全护栏",
+    "盘点我 GitHub 账号下最近活跃的公私有仓库、未关闭 PR 与 Actions 状态",
+    "结合安全护栏审查并管理指定仓库的分支、Issue、PR 或 Release"
+  ],
+  "author": {
+    "name": "Nodifferentiable",
+    "url": "https://github.com/Nodifferentiable"
+  },
+  "homepage": "https://github.com/Nodifferentiable/agy-github#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nodifferentiable/agy-github.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "mcp",
+    "gh-cli",
+    "guardrails",
+    "security",
+    "devops"
+  ]
+}
