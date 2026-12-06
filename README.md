@@ -10,9 +10,9 @@
 
 **Manage GitHub Safely Inside Google Antigravity — Zero-Plaintext OAuth, Official GitHub MCP (48+ Tools) & 4-Tier `Turbo` Guardrails**
 
-[![Version](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/stargazers)
+[![Version](https://img.shields.io/github/v/tag/antigravity-plugins/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-github/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-github/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture--comparison)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
@@ -24,7 +24,7 @@ English · [简体中文](README.zh-CN.md) · [What You Can Manage](#what-you-ca
 
 <br />
 
-> **Part of [Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness), [`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor), [`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop), and [`agy-github`](https://github.com/Nodifferentiable/agy-github).
+> **Part of [Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness), [`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor), [`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop), and [`agy-github`](https://github.com/antigravity-plugins/agy-github).
 
 **`agy-github`** connects **Google Antigravity** (Desktop 2.0, CLI `agy`, and IDE) to your full GitHub account through **GitHub CLI (`gh`) OS-keyring OAuth**, a **zero-dependency local Node.js MCP bridge** to GitHub's official remote MCP (`https://api.githubcopilot.com/mcp/`), a **sandbox-safe REST/GraphQL client (`github_api`)**, and **deterministic 4-tier `PreToolUse` safety guardrails**.
 
@@ -63,12 +63,12 @@ If you use **Google Antigravity** (Desktop 2.0, CLI `agy`, or IDE) as your daily
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.ps1 | iex
 ```
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.sh | sh
 ```
 
 <details>
@@ -76,7 +76,7 @@ curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/in
 
 #### Local clone (cross-platform)
 ```bash
-git clone https://github.com/Nodifferentiable/agy-github.git
+git clone https://github.com/antigravity-plugins/agy-github.git
 cd agy-github
 node scripts/install.mjs install
 ```
@@ -99,7 +99,7 @@ agy plugin enable agy-github
 
 #### Let Antigravity install it directly
 ```text
-Clone https://github.com/Nodifferentiable/agy-github.git into ~/.gemini/config/plugins/agy-github, run `node ~/.gemini/config/plugins/agy-github/scripts/install.mjs install`, and verify with github_doctor.
+Clone https://github.com/antigravity-plugins/agy-github.git into ~/.gemini/config/plugins/agy-github, run `node ~/.gemini/config/plugins/agy-github/scripts/install.mjs install`, and verify with github_doctor.
 ```
 
 </details>
@@ -261,19 +261,19 @@ See [rules/AGENTS.md](rules/AGENTS.md) for the always-on routing & hygiene rules
 
 ## Antigravity Plugins & Skills Suite
 
-Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)**:
+Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`antigravity-plugins/antigravity-plugins`)](https://github.com/antigravity-plugins/antigravity-plugins)**:
 
 | Repository | Role | Highlights |
 | :--- | :--- | :--- |
-| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
-| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
-| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
-| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
-| **[agy-github](https://github.com/Nodifferentiable/agy-github)** *(This Repo)* | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
+| **[antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
+| **[agy-memory-harness](https://github.com/antigravity-plugins/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
+| **[agy-context-monitor](https://github.com/antigravity-plugins/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
+| **[agy-cua-desktop](https://github.com/antigravity-plugins/agy-cua-desktop)** | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
+| **[agy-github](https://github.com/antigravity-plugins/agy-github)** *(This Repo)* | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
 
 ## Contributing, Security & Star Support
 
-If `agy-github` saves you from token headaches or risky `Turbo` mishaps, please consider giving the repo a ⭐ on [GitHub](https://github.com/Nodifferentiable/agy-github) — it helps more Antigravity developers discover it!
+If `agy-github` saves you from token headaches or risky `Turbo` mishaps, please consider giving the repo a ⭐ on [GitHub](https://github.com/antigravity-plugins/agy-github) — it helps more Antigravity developers discover it!
 
 - [Contributing Guide](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)

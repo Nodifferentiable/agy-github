@@ -14,10 +14,10 @@
     "name": "Nodifferentiable",
     "url": "https://github.com/Nodifferentiable"
   },
-  "homepage": "https://github.com/Nodifferentiable/agy-github#readme",
+  "homepage": "https://github.com/antigravity-plugins/agy-github#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Nodifferentiable/agy-github.git"
+    "url": "https://github.com/antigravity-plugins/agy-github.git"
   },
   "license": "MIT",
   "keywords": [

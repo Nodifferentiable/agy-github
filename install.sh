@@ -9,10 +9,10 @@ set -eu
 #   ./install.sh policy --show
 #   ./install.sh uninstall
 # Remote usage:
-#   curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.sh | sh
 
 PLUGIN_NAME="agy-github"
-DEFAULT_REPO="https://github.com/Nodifferentiable/agy-github.git"
+DEFAULT_REPO="https://github.com/antigravity-plugins/agy-github.git"
 if [ -n "${HOME:-}" ]; then
   DEFAULT_TARGET="${HOME}/.gemini/config/plugins/${PLUGIN_NAME}"
 else

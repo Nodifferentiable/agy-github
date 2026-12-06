@@ -10,9 +10,9 @@
 
 **用 Google Antigravity 一站式安全管理 GitHub — 零明文 OAuth 登录、官方远程 MCP（48+ 工具）与四级 `Turbo` 硬护栏**
 
-[![版本](https://img.shields.io/github/v/tag/Nodifferentiable/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-github/stargazers)
+[![版本](https://img.shields.io/github/v/tag/antigravity-plugins/agy-github?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-github/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-github/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-github?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-github/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#快速开始)
 [![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理与方案对比)
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
@@ -24,7 +24,7 @@
 
 <br />
 
-> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness)、[`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop) 与 [`agy-github`](https://github.com/Nodifferentiable/agy-github) 通过旗舰总仓一键组合安装。
+> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness)、[`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop) 与 [`agy-github`](https://github.com/antigravity-plugins/agy-github) 通过旗舰总仓一键组合安装。
 
 **`agy-github`** 为 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）提供**零明文落盘**的 GitHub 全权接入方案：复用 **GitHub CLI (`gh`) 系统凭据库** 的 OAuth 登录态，通过**零第三方依赖的本地 Node.js 桥接器**透明代理 GitHub 官方远程 MCP（`https://api.githubcopilot.com/mcp/`），内置兼容 Windows 终端沙盒代理证书的 **`github_api`（REST v3 / GraphQL v4）**，并由 **四级 `PreToolUse` 硬性护栏** 守住 `Turbo` 自动执行模式下的安全红线。
 
@@ -63,12 +63,12 @@
 
 **Windows（PowerShell）：**
 ```powershell
-irm https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.ps1 | iex
 ```
 
 **macOS / Linux：**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.sh | sh
 ```
 
 <details>
@@ -76,7 +76,7 @@ curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/in
 
 #### 本地克隆安装（全平台通用）
 ```bash
-git clone https://github.com/Nodifferentiable/agy-github.git
+git clone https://github.com/antigravity-plugins/agy-github.git
 cd agy-github
 node scripts/install.mjs install
 ```
@@ -99,7 +99,7 @@ agy plugin enable agy-github
 
 #### 让 Antigravity 直接安装
 ```text
-请将 https://github.com/Nodifferentiable/agy-github.git 克隆到 ~/.gemini/config/plugins/agy-github，运行 `node ~/.gemini/config/plugins/agy-github/scripts/install.mjs install`，并用 github_doctor 验证状态。
+请将 https://github.com/antigravity-plugins/agy-github.git 克隆到 ~/.gemini/config/plugins/agy-github，运行 `node ~/.gemini/config/plugins/agy-github/scripts/install.mjs install`，并用 github_doctor 验证状态。
 ```
 
 </details>
@@ -257,17 +257,17 @@ Antigravity Windows 沙盒会注入代理证书环境变量 `NODE_EXTRA_CA_CERTS
 
 ## 关联插件套件与 Star 支持
 
-`agy-github` 隶属于 **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓运行，也可通过总仓一条命令组合安装：
+`agy-github` 隶属于 **[Antigravity Plugins & Skills Suite (`antigravity-plugins/antigravity-plugins`)](https://github.com/antigravity-plugins/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓运行，也可通过总仓一条命令组合安装：
 
 | 仓库 | 定位 | 核心能力 |
 | :--- | :--- | :--- |
-| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
-| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
-| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
-| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
-| **[agy-github](https://github.com/Nodifferentiable/agy-github)** *（当前仓库）* | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
+| **[antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
+| **[agy-memory-harness](https://github.com/antigravity-plugins/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
+| **[agy-context-monitor](https://github.com/antigravity-plugins/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
+| **[agy-cua-desktop](https://github.com/antigravity-plugins/agy-cua-desktop)** | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
+| **[agy-github](https://github.com/antigravity-plugins/agy-github)** *（当前仓库）* | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
 
-如果 `agy-github` 帮你省下了繁琐的令牌配置排查时间、守住了 `Turbo` 自动执行下的安全底线，欢迎在 [GitHub](https://github.com/Nodifferentiable/agy-github) 点一颗 ⭐ **Star** 支持一下，让更多 Antigravity 开发者看到它！
+如果 `agy-github` 帮你省下了繁琐的令牌配置排查时间、守住了 `Turbo` 自动执行下的安全底线，欢迎在 [GitHub](https://github.com/antigravity-plugins/agy-github) 点一颗 ⭐ **Star** 支持一下，让更多 Antigravity 开发者看到它！
 
 ## 参与贡献、安全与许可证
 

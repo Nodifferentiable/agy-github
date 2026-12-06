@@ -6,7 +6,7 @@
 #   .\install.ps1 policy --show
 #   .\install.ps1 uninstall
 # Remote usage:
-#   irm https://raw.githubusercontent.com/Nodifferentiable/agy-github/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/antigravity-plugins/agy-github/main/install.ps1 | iex
 
 $__agyGhScriptPath = ""
 if ($null -ne $MyInvocation.MyCommand -and $null -ne $MyInvocation.MyCommand.PSObject.Properties["Path"]) {
@@ -35,7 +35,7 @@ $__agyGhState = @{ ExitCode = 0 }
   )
 
   $ErrorActionPreference = "Stop"
-  $defaultRepo = "https://github.com/Nodifferentiable/agy-github.git"
+  $defaultRepo = "https://github.com/antigravity-plugins/agy-github.git"
 
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
     Write-Error "Node.js >= 20 is required. Install Node.js first: https://nodejs.org/" -ErrorAction Continue

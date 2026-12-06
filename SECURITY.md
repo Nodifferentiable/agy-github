@@ -36,4 +36,4 @@ Please **do not** open a public GitHub issue for suspected security vulnerabilit
 
 Instead, report vulnerabilities privately via **GitHub Security Advisories**:
 
-- https://github.com/Nodifferentiable/agy-github/security/advisories/new
+- https://github.com/antigravity-plugins/agy-github/security/advisories/new
