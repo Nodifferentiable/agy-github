@@ -956,6 +956,27 @@ function startStdioServer() {
         return;
       }
 
+      if (method === "resources/list") {
+        if (!isNotification) {
+          writeFrame({ jsonrpc: "2.0", id: req.id, result: { resources: [] } }, useContentLength);
+        }
+        return;
+      }
+
+      if (method === "resources/templates/list") {
+        if (!isNotification) {
+          writeFrame({ jsonrpc: "2.0", id: req.id, result: { resourceTemplates: [] } }, useContentLength);
+        }
+        return;
+      }
+
+      if (method === "prompts/list") {
+        if (!isNotification) {
+          writeFrame({ jsonrpc: "2.0", id: req.id, result: { prompts: [] } }, useContentLength);
+        }
+        return;
+      }
+
       if (method === "tools/list") {
         const hadTools = upstreamTools.length > 0;
         if (!upstreamInitialized) {
