@@ -24,6 +24,8 @@ English · [简体中文](README.zh-CN.md) · [What You Can Manage](#what-you-ca
 
 <br />
 
+> **Part of [Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness), [`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor), [`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop), and [`agy-github`](https://github.com/Nodifferentiable/agy-github).
+
 **`agy-github`** connects **Google Antigravity** (Desktop 2.0, CLI `agy`, and IDE) to your full GitHub account through **GitHub CLI (`gh`) OS-keyring OAuth**, a **zero-dependency local Node.js MCP bridge** to GitHub's official remote MCP (`https://api.githubcopilot.com/mcp/`), a **sandbox-safe REST/GraphQL client (`github_api`)**, and **deterministic 4-tier `PreToolUse` safety guardrails**.
 
 | Plaintext Tokens on Disk | Windows Sandbox Proxy TLS | Official Remote MCP + REST/GraphQL | `Turbo` Mode Safety |
@@ -257,9 +259,17 @@ See [rules/AGENTS.md](rules/AGENTS.md) for the always-on routing & hygiene rules
 
 ---
 
-## Related Antigravity Plugins
+## Antigravity Plugins & Skills Suite
 
-- **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** — Script-first, background-first desktop GUI automation with `<150 ms` COM introspection, compact 2-tier MCP bridge, and `Turbo` guardrails.
+Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)**:
+
+| Repository | Role | Highlights |
+| :--- | :--- | :--- |
+| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
+| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
+| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
+| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
+| **[agy-github](https://github.com/Nodifferentiable/agy-github)** *(This Repo)* | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
 
 ## Contributing, Security & Star Support
 

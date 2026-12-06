@@ -24,6 +24,8 @@
 
 <br />
 
+> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness)、[`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop) 与 [`agy-github`](https://github.com/Nodifferentiable/agy-github) 通过旗舰总仓一键组合安装。
+
 **`agy-github`** 为 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）提供**零明文落盘**的 GitHub 全权接入方案：复用 **GitHub CLI (`gh`) 系统凭据库** 的 OAuth 登录态，通过**零第三方依赖的本地 Node.js 桥接器**透明代理 GitHub 官方远程 MCP（`https://api.githubcopilot.com/mcp/`），内置兼容 Windows 终端沙盒代理证书的 **`github_api`（REST v3 / GraphQL v4）**，并由 **四级 `PreToolUse` 硬性护栏** 守住 `Turbo` 自动执行模式下的安全红线。
 
 | 磁盘明文令牌 | Windows 沙盒代理证书 | 官方远程 MCP + REST/GraphQL | `Turbo` 模式风控 |
@@ -253,9 +255,17 @@ Antigravity Windows 沙盒会注入代理证书环境变量 `NODE_EXTRA_CA_CERTS
 
 ---
 
-## 关联插件与 Star 支持
+## 关联插件套件与 Star 支持
 
-- **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** — 面向 Google Antigravity 的「脚本优先、后台优先」桌面自动化插件，集成 `<150 ms` 零截图 COM 内省、精简两层 MCP 桥接与 `Turbo` 安全护栏。
+`agy-github` 隶属于 **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓运行，也可通过总仓一条命令组合安装：
+
+| 仓库 | 定位 | 核心能力 |
+| :--- | :--- | :--- |
+| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
+| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
+| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
+| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
+| **[agy-github](https://github.com/Nodifferentiable/agy-github)** *（当前仓库）* | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
 
 如果 `agy-github` 帮你省下了繁琐的令牌配置排查时间、守住了 `Turbo` 自动执行下的安全底线，欢迎在 [GitHub](https://github.com/Nodifferentiable/agy-github) 点一颗 ⭐ **Star** 支持一下，让更多 Antigravity 开发者看到它！
 
