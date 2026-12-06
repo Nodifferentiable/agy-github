@@ -4,6 +4,16 @@
   "description": "GitHub management plugin for Google Antigravity (IDE, Desktop 2.0, CLI) — manage repositories, PRs, Issues, Actions, and Releases via zero-plaintext gh OAuth, official GitHub remote MCP, sandbox-safe REST/GraphQL, and 4-tier Turbo safety guardrails.",
   "type": "module",
   "author": "Nodifferentiable",
+  "contributors": [
+    {
+      "name": "Nodifferentiable",
+      "url": "https://github.com/Nodifferentiable"
+    },
+    {
+      "name": "huxin-li",
+      "url": "https://github.com/huxin-li"
+    }
+  ],
   "homepage": "https://github.com/Nodifferentiable/agy-github#readme",
   "repository": {
     "type": "git",
